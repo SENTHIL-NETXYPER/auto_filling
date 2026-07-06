@@ -27,13 +27,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
   if (request.type === "GET_BACKEND_URL") {
     chrome.storage.local.get(['backendUrl'], (res) => {
-      sendResponse({ url: res.backendUrl || "http://localhost:8000" });
+      sendResponse({ url: res.backendUrl || "https://auto-filling.onrender.com" });
     });
     return true;
   }
   if (request.type === "FETCH_BACKEND") {
     chrome.storage.local.get(['backendUrl'], (res) => {
-      const baseUrl = res.backendUrl || "http://localhost:8000";
+      const baseUrl = res.backendUrl || "https://auto-filling.onrender.com";
       const url = request.endpoint.startsWith("http") ? request.endpoint : `${baseUrl.replace(/\/$/, '')}${request.endpoint}`;
       const opts = {
         method: request.method || "GET",

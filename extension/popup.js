@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load saved server URL
     chrome.storage.local.get(['backendUrl'], (res) => {
-        const currentUrl = res.backendUrl || "http://localhost:8000";
+        const currentUrl = res.backendUrl || "https://auto-filling.onrender.com";
         serverUrlInput.value = currentUrl;
         linkDashboard.href = currentUrl.endsWith('/') ? currentUrl : currentUrl + '/';
         linkDashboard.textContent = `📊 Open Dashboard (${currentUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}) ↗`;
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Save server URL on button click
     btnSaveUrl.addEventListener('click', () => {
         let url = serverUrlInput.value.trim();
-        if (!url) url = "http://localhost:8000";
+        if (!url) url = "https://auto-filling.onrender.com";
         if (!url.startsWith("http://") && !url.startsWith("https://")) {
             url = "https://" + url;
         }
