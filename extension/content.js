@@ -50,217 +50,163 @@
             right: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        @keyframes liquid-pulse {
+            0% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35), 0 0 20px rgba(139, 92, 246, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 0 0 rgba(139, 92, 246, 0.6); }
+            70% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35), 0 0 20px rgba(139, 92, 246, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 0 16px rgba(139, 92, 246, 0); }
+            100% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35), 0 0 20px rgba(139, 92, 246, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 0 0 rgba(139, 92, 246, 0); }
         }
         .launcher-btn {
             position: fixed;
             bottom: 30px;
             right: 30px;
             z-index: 2147483647;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.35), rgba(139, 92, 246, 0.25), rgba(255, 255, 255, 0.15));
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 14px 26px;
+            border-radius: 50px;
             font-weight: 700;
             font-size: 14px;
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5), 0 0 0 1px rgba(255,255,255,0.2);
-            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35), 
+                        0 0 20px rgba(139, 92, 246, 0.4), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+                        inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+            cursor: grab;
+            user-select: none;
             display: flex;
             align-items: center;
             gap: 10px;
-            transition: all 0.3s;
-            animation: pulse-glow 2s infinite;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+            animation: liquid-pulse 2.5s infinite;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
         }
         .launcher-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.7);
+            transform: translateY(-4px) scale(1.05);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(139, 92, 246, 0.4), rgba(255, 255, 255, 0.25));
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45), 
+                        0 0 35px rgba(59, 130, 246, 0.6), 
+                        inset 0 1px 3px rgba(255, 255, 255, 0.95);
+        }
+        .launcher-btn:active {
+            cursor: grabbing;
+            transform: scale(0.98);
         }
         .floating-window {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 420px;
-            height: 550px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 24px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            z-index: 2147483647;
-            color: #f8fafc;
+            position: fixed; bottom: 30px; right: 30px; width: 420px; height: 580px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92));
+            backdrop-filter: blur(36px) saturate(220%); -webkit-backdrop-filter: blur(36px) saturate(220%);
+            border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 28px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.3), inset 0 -2px 10px rgba(0, 0, 0, 0.4);
+            display: none; flex-direction: column; overflow: hidden; z-index: 2147483647; color: #f8fafc;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .floating-window.dragging {
+            transform: scale(1.02);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75), 0 0 60px rgba(139, 92, 246, 0.45), inset 0 1px 3px rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.45);
         }
         .floating-window::before {
-            content: "";
-            position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, rgba(139, 92, 246, 0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-            pointer-events: none;
-            filter: blur(30px);
+            content: ""; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(139, 92, 246, 0) 70%);
+            border-radius: 50%; z-index: 0; pointer-events: none; filter: blur(35px); animation: pulse-orb 6s infinite alternate;
         }
         .floating-window::after {
-            content: "";
-            position: absolute;
-            bottom: -40px;
-            left: -40px;
-            width: 180px;
-            height: 180px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.55) 0%, rgba(16, 185, 129, 0) 70%);
-            border-radius: 50%;
-            z-index: 0;
-            pointer-events: none;
-            filter: blur(30px);
+            content: ""; position: absolute; bottom: -60px; left: -60px; width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.45) 0%, rgba(16, 185, 129, 0) 70%);
+            border-radius: 50%; z-index: 0; pointer-events: none; filter: blur(35px); animation: pulse-orb 8s infinite alternate-reverse;
         }
+        @keyframes pulse-orb { 0% { opacity: 0.6; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.15); } }
         .command-bar {
-            position: relative;
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 14px 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(12px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: move;
-            user-select: none;
+            position: relative; z-index: 10; background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+            padding: 8px 18px 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px); display: flex; flex-direction: column; cursor: grab; user-select: none;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 14px;
-            color: white;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        .command-bar:active { cursor: grabbing; }
+        .drag-pill-container { width: 100%; display: flex; justify-content: center; padding-bottom: 8px; }
+        .drag-pill { width: 44px; height: 5px; background: rgba(255, 255, 255, 0.35); border-radius: 10px; transition: background 0.2s; }
+        .command-bar:hover .drag-pill { background: rgba(255, 255, 255, 0.65); box-shadow: 0 0 10px rgba(255, 255, 255, 0.4); }
+        .header-main { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .ai-orb {
+            width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            animation: bounce-subtle 3s infinite ease-in-out;
         }
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 10px #10b981;
-            animation: ping 1.5s infinite;
-        }
-        @keyframes ping {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.6; }
-        }
+        @keyframes bounce-subtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-title { font-weight: 800; font-size: 15px; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.4); letter-spacing: -0.3px; }
+        .brand-sub { font-size: 11px; font-weight: 600; background: linear-gradient(90deg, #60a5fa, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .start-btn {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(5, 150, 105, 0.85));
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 7px 16px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4), inset 0 0 10px rgba(255,255,255,0.2);
-            backdrop-filter: blur(5px);
-            transition: all 0.3s;
+            background: linear-gradient(135deg, #10b981, #059669); color: white; border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 18px; border-radius: 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .start-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6); }
+        .start-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.9); }
+        .close-btn {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #94a3b8;
+            width: 32px; height: 32px; border-radius: 10px; font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .close-btn:hover { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.5); color: #f87171; transform: scale(1.08); }
         .tabs {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            gap: 6px;
+            position: relative; z-index: 10; display: flex; background: rgba(15, 23, 42, 0.6);
+            padding: 6px; margin: 12px 16px 4px 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px); gap: 6px;
         }
         .tab-btn {
-            flex: 1;
-            background: transparent;
-            border: 1px solid transparent;
-            color: rgba(255, 255, 255, 0.6);
-            padding: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
+            flex: 1; background: transparent; border: 1px solid transparent; color: #94a3b8;
+            padding: 8px; font-size: 12px; font-weight: 700; border-radius: 12px; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; align-items: center; justify-content: center; gap: 6px;
         }
-        .tab-btn:hover {
-            color: white;
-            background: rgba(255, 255, 255, 0.05);
-        }
+        .tab-btn:hover { color: white; background: rgba(255, 255, 255, 0.06); }
         .tab-btn.active {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(10px);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.35), rgba(139, 92, 246, 0.35));
+            border: 1px solid rgba(255, 255, 255, 0.35); color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.5);
         }
         .tab-content {
-            position: relative;
-            z-index: 1;
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            font-size: 13px;
+            position: relative; z-index: 1; flex: 1; padding: 14px 18px 18px 18px;
+            overflow-y: auto; font-size: 13px;
         }
+        .tab-content::-webkit-scrollbar { width: 6px; }
+        .tab-content::-webkit-scrollbar-track { background: transparent; }
+        .tab-content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
         .tab-content input, .tab-content textarea {
-            width: 100% !important;
-            background: rgba(255, 255, 255, 0.06) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            backdrop-filter: blur(10px) !important;
-            color: white !important;
-            padding: 8px 10px !important;
-            border-radius: 8px !important;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3) !important;
-            transition: all 0.3s !important;
-            box-sizing: border-box !important;
-            font-family: inherit !important;
+            width: 100% !important; background: rgba(15, 23, 42, 0.65) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important; backdrop-filter: blur(12px) !important;
+            color: #f8fafc !important; padding: 9px 12px !important; border-radius: 10px !important;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.4) !important; transition: all 0.25s !important;
+            box-sizing: border-box !important; font-family: inherit !important; font-size: 12px !important;
         }
         .tab-content input:focus, .tab-content textarea:focus {
-            outline: none !important;
-            border-color: #8b5cf6 !important;
-            background: rgba(255, 255, 255, 0.14) !important;
-            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5) !important;
+            outline: none !important; border-color: #a855f7 !important; background: rgba(30, 41, 59, 0.85) !important;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25), inset 0 1px 2px rgba(0,0,0,0.5) !important;
         }
         #save-memory-btn {
-            background: linear-gradient(135deg, #10b981, #059669) !important;
-            color: white !important;
-            border: 1px solid rgba(255, 255, 255, 0.3) !important;
-            padding: 6px 14px !important;
-            border-radius: 8px !important;
-            font-weight: 700 !important;
-            cursor: pointer !important;
-            font-size: 11px !important;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
-            transition: all 0.3s !important;
+            background: linear-gradient(135deg, #10b981, #059669) !important; color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.35) !important; padding: 7px 16px !important;
+            border-radius: 10px !important; font-weight: 800 !important; cursor: pointer !important;
+            font-size: 11px !important; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4), inset 0 1px 1px rgba(255,255,255,0.6) !important;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
         }
-        #save-memory-btn:hover { transform: scale(1.05) !important; }
+        #save-memory-btn:hover { transform: translateY(-2px) scale(1.05) !important; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.6) !important; }
         .log-entry {
-            font-family: monospace;
-            font-size: 11px;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            border-radius: 8px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 11px; line-height: 1.5;
+            padding: 10px 12px; margin-bottom: 10px; border-radius: 12px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border-left: 3px solid #3b82f6;
-            color: #e2e8f0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: transform 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+            border-left: 3px solid #3b82f6; color: #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, border-color 0.2s; animation: slide-in 0.3s ease-out;
         }
-        .log-entry:hover { transform: translateX(3px); border-color: rgba(255,255,255,0.3); }
-        .log-success { border-left-color: #10b981; color: #34d399; }
-        .log-warn { border-left-color: #f59e0b; color: #fbbf24; }
+        @keyframes slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .log-entry:hover { transform: translateX(4px); border-color: rgba(255,255,255,0.3); }
+        .log-success { border-left-color: #10b981; color: #34d399; background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(255, 255, 255, 0.02)); }
+        .log-warn { border-left-color: #f59e0b; color: #fbbf24; background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(255, 255, 255, 0.02)); }
     `;
     shadow.appendChild(style);
 
@@ -274,86 +220,94 @@
 
         <div id="win" class="floating-window">
             <div id="header" class="command-bar">
-                <div class="brand">
-                    <div class="dot"></div>
-                    <span>JobPilot Copilot (Active Tab)</span>
+                <div class="drag-pill-container">
+                    <div class="drag-pill"></div>
                 </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <button id="start-btn" class="start-btn">⚡ Start Auto-Fill</button>
-                    <button id="close-btn" style="background:transparent;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:4px;">✕</button>
+                <div class="header-main">
+                    <div class="brand">
+                        <div class="ai-orb">🤖</div>
+                        <div class="brand-text">
+                            <span class="brand-title">JobPilot AI Copilot</span>
+                            <span class="brand-sub">Autonomous Form Engine</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <button id="start-btn" class="start-btn">⚡ Start Auto-Fill</button>
+                        <button id="close-btn" class="close-btn" title="Minimize Copilot">✕</button>
+                    </div>
                 </div>
             </div>
             <div class="tabs">
-                <button id="btn-logs" class="tab-btn active">Logs (Live)</button>
-                <button id="btn-fields" class="tab-btn">Fields (!)</button>
-                <button id="btn-memory" class="tab-btn">Memory Store</button>
+                <button id="btn-logs" class="tab-btn active">⚡ Logs (Live)</button>
+                <button id="btn-fields" class="tab-btn">⚠️ Fields (!)</button>
+                <button id="btn-memory" class="tab-btn">🧠 Memory Store</button>
             </div>
             <div id="tab-logs" class="tab-content">
-                <div class="log-entry">[*] JobPilot Extension Injected on this tab.</div>
+                <div class="log-entry log-success">[*] JobPilot Extension Injected on this tab.</div>
                 <div class="log-entry" id="log-server-conn">[*] Connecting to AI Backend Server...</div>
-                <div class="log-entry">[*] Ready to scan and fill career portal forms!</div>
+                <div class="log-entry log-success">[*] Ready to scan and fill career portal forms!</div>
             </div>
             <div id="tab-fields" class="tab-content" style="display: none;">
-                <div style="color: #94a3b8; font-size: 12px; margin-bottom: 12px;">Confidence Meter Guardrails:</div>
+                <div style="color: #94a3b8; font-size: 12px; margin-bottom: 12px; font-weight: 600;">Confidence Meter Guardrails (&lt;70%):</div>
                 <div id="review-list">
-                    <div style="text-align: center; color: #94a3b8; padding: 20px;">No low-confidence fields detected yet.</div>
+                    <div style="text-align: center; color: #94a3b8; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px dashed rgba(255,255,255,0.15);">No low-confidence fields detected yet.</div>
                 </div>
             </div>
             <div id="tab-memory" class="tab-content" style="display: none;">
-                <div style="font-weight: 600; margin-bottom: 8px; color: #60a5fa; display: flex; justify-content: space-between; align-items: center;">
-                    <span>🧠 Your Profile & Memory Store</span>
-                    <button id="save-memory-btn" style="background: #10b981; color: white; border: none; padding: 4px 10px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 11px;">💾 Save Details</button>
+                <div style="font-weight: 700; margin-bottom: 12px; color: #60a5fa; display: flex; justify-content: space-between; align-items: center;">
+                    <span>🧠 Active Identity Profile</span>
+                    <button id="save-memory-btn">💾 Save Profile</button>
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                         <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">First Name</label>
-                            <input id="mem-firstname" type="text" value="SENTHILKUMAR" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">First Name</label>
+                            <input id="mem-firstname" type="text" value="SENTHILKUMAR">
                         </div>
                         <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">Last Name</label>
-                            <input id="mem-lastname" type="text" value="M" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                    </div>
-                    <div>
-                        <label style="color: #94a3b8; font-size: 10px; display: block;">Email Address</label>
-                        <input id="mem-email" type="text" value="kumarsenthil41075@gmail.com" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-                        <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">Phone Number</label>
-                            <input id="mem-phone" type="text" value="+91 8667254699" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">Expected Salary</label>
-                            <input id="mem-salary" type="text" value="100000" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Last Name</label>
+                            <input id="mem-lastname" type="text" value="M">
                         </div>
                     </div>
                     <div>
-                        <label style="color: #94a3b8; font-size: 10px; display: block;">Street Address</label>
-                        <input id="mem-street" type="text" value="Salem, Tamil Nadu" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
+                        <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Email Address</label>
+                        <input id="mem-email" type="text" value="kumarsenthil41075@gmail.com">
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                         <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">City</label>
-                            <input id="mem-city" type="text" value="Salem" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Phone Number</label>
+                            <input id="mem-phone" type="text" value="+91 8667254699">
                         </div>
                         <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">State</label>
-                            <input id="mem-state" type="text" value="Tamil Nadu" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div>
-                            <label style="color: #94a3b8; font-size: 10px; display: block;">Country</label>
-                            <input id="mem-country" type="text" value="India" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Expected Salary ($ / yr)</label>
+                            <input id="mem-salary" type="text" value="100000">
                         </div>
                     </div>
                     <div>
-                        <label style="color: #94a3b8; font-size: 10px; display: block;">LinkedIn URL</label>
-                        <input id="mem-linkedin" type="text" value="https://www.linkedin.com/in/senthilkumar-m-253456388/" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; box-sizing: border-box;">
+                        <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Street Address</label>
+                        <input id="mem-street" type="text" value="Salem, Tamil Nadu">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                        <div>
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">City</label>
+                            <input id="mem-city" type="text" value="Salem">
+                        </div>
+                        <div>
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">State</label>
+                            <input id="mem-state" type="text" value="Tamil Nadu">
+                        </div>
+                        <div>
+                            <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Country</label>
+                            <input id="mem-country" type="text" value="India">
+                        </div>
                     </div>
                     <div>
-                        <label style="color: #94a3b8; font-size: 10px; display: block;">Why Us / Bio Summary</label>
-                        <textarea id="mem-why" rows="2" style="width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 4px; border-radius: 4px; font-family: inherit; box-sizing: border-box;">AI Engineer seeking full-time roles building production-grade RAG pipelines, FastAPI services, and browser automation systems. Experienced with OpenAI, Groq, Claude, Gemini APIs, n8n workflows, and Streamlit.</textarea>
+                        <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">LinkedIn URL</label>
+                        <input id="mem-linkedin" type="text" value="https://www.linkedin.com/in/senthilkumar-m-253456388/">
+                    </div>
+                    <div>
+                        <label style="color: #94a3b8; font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Why Us / Bio Summary</label>
+                        <textarea id="mem-why" rows="3">AI Engineer seeking full-time roles building production-grade RAG pipelines, FastAPI services, and browser automation systems. Experienced with OpenAI, Groq, Claude, Gemini APIs, n8n workflows, and Streamlit.</textarea>
                     </div>
                 </div>
             </div>
@@ -367,7 +321,12 @@
     const closeBtn = shadow.getElementById('close-btn');
     const startBtn = shadow.getElementById('start-btn');
 
-    launcher.addEventListener('click', () => {
+    launcher.addEventListener('click', (e) => {
+        if (typeof lHasMoved !== 'undefined' && lHasMoved) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
         win.style.display = 'flex';
         launcher.style.display = 'none';
         setTimeout(() => { if (!startBtn.disabled) startBtn.click(); }, 150);
@@ -456,21 +415,59 @@
         });
     }
 
-    // Draggable Window Logic
+    // Draggable Window & Launcher Button Logic (Synchronized placement)
     const header = shadow.getElementById('header');
-    let isDragging = false, startX, startY, initialRight, initialBottom;
+    let isDraggingWin = false, winStartX, winStartY, winInitialRight, winInitialBottom;
+    let isDraggingLauncher = false, lStartX, lStartY, lInitialRight, lInitialBottom, lHasMoved = false;
+
     header.addEventListener('mousedown', (e) => {
-        isDragging = true; startX = e.clientX; startY = e.clientY;
+        if (e.target.tagName === 'BUTTON' || e.target.closest('button') || e.target.tagName === 'INPUT') return;
+        isDraggingWin = true; winStartX = e.clientX; winStartY = e.clientY;
         const rect = win.getBoundingClientRect();
-        initialRight = window.innerWidth - rect.right;
-        initialBottom = window.innerHeight - rect.bottom;
+        winInitialRight = window.innerWidth - rect.right;
+        winInitialBottom = window.innerHeight - rect.bottom;
+        win.classList.add('dragging');
     });
+
+    launcher.addEventListener('mousedown', (e) => {
+        isDraggingLauncher = true; lHasMoved = false;
+        lStartX = e.clientX; lStartY = e.clientY;
+        const rect = launcher.getBoundingClientRect();
+        lInitialRight = window.innerWidth - rect.right;
+        lInitialBottom = window.innerHeight - rect.bottom;
+        launcher.style.transition = 'none';
+    });
+
     window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        win.style.right = `${Math.max(10, initialRight + (startX - e.clientX))}px`;
-        win.style.bottom = `${Math.max(10, initialBottom + (startY - e.clientY))}px`;
+        if (isDraggingWin) {
+            const newR = Math.max(10, winInitialRight + (winStartX - e.clientX));
+            const newB = Math.max(10, winInitialBottom + (winStartY - e.clientY));
+            win.style.right = `${newR}px`; win.style.bottom = `${newB}px`;
+            launcher.style.right = `${newR}px`; launcher.style.bottom = `${newB}px`;
+        }
+        if (isDraggingLauncher) {
+            const dx = lStartX - e.clientX;
+            const dy = lStartY - e.clientY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lHasMoved = true;
+            if (lHasMoved) {
+                const newR = Math.max(10, lInitialRight + dx);
+                const newB = Math.max(10, lInitialBottom + dy);
+                launcher.style.right = `${newR}px`; launcher.style.bottom = `${newB}px`;
+                win.style.right = `${newR}px`; win.style.bottom = `${newB}px`;
+            }
+        }
     });
-    window.addEventListener('mouseup', () => isDragging = false);
+
+    window.addEventListener('mouseup', () => {
+        if (isDraggingWin) {
+            isDraggingWin = false;
+            win.classList.remove('dragging');
+        }
+        if (isDraggingLauncher) {
+            isDraggingLauncher = false;
+            launcher.style.transition = '';
+        }
+    });
 
     // Log Helper
     function addLog(text, type = "") {
