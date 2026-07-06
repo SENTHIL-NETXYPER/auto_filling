@@ -25,19 +25,28 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     sendResponse({ status: "OK", message: "PONG from background" });
     return true;
   }
+  if (request.type === "GET_BACKEND_URL") {
+    chrome.storage.local.get(['backendUrl'], (res) => {
+      sendResponse({ url: res.backendUrl || "http://localhost:8000" });
+    });
+    return true;
+  }
   if (request.type === "FETCH_BACKEND") {
-    const url = request.endpoint.startsWith("http") ? request.endpoint : `http://localhost:8000${request.endpoint}`;
-    const opts = {
-      method: request.method || "GET",
-      headers: { "Content-Type": "application/json" }
-    };
-    if (request.body) {
-      opts.body = typeof request.body === "string" ? request.body : JSON.stringify(request.body);
-    }
-    fetch(url, opts)
-      .then(r => r.json())
-      .then(data => sendResponse({ success: true, data }))
-      .catch(err => sendResponse({ success: false, error: err.toString() }));
+    chrome.storage.local.get(['backendUrl'], (res) => {
+      const baseUrl = res.backendUrl || "http://localhost:8000";
+      const url = request.endpoint.startsWith("http") ? request.endpoint : `${baseUrl.replace(/\/$/, '')}${request.endpoint}`;
+      const opts = {
+        method: request.method || "GET",
+        headers: { "Content-Type": "application/json" }
+      };
+      if (request.body) {
+        opts.body = typeof request.body === "string" ? request.body : JSON.stringify(request.body);
+      }
+      fetch(url, opts)
+        .then(r => r.json())
+        .then(data => sendResponse({ success: true, data, baseUrl }))
+        .catch(err => sendResponse({ success: false, error: err.toString(), baseUrl }));
+    });
     return true;
   }
   return true;

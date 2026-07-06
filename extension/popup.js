@@ -1,8 +1,40 @@
-// popup.js - Controls for JobPilot AI extension popup
+// popup.js - Controls for JobPilot AI extension popup with dynamic cloud server switching
 
 document.addEventListener('DOMContentLoaded', () => {
     const btnStartFill = document.getElementById('btn-start-fill');
     const btnToggleWin = document.getElementById('btn-toggle-win');
+    const serverUrlInput = document.getElementById('server-url-input');
+    const btnSaveUrl = document.getElementById('btn-save-url');
+    const saveStatus = document.getElementById('save-status');
+    const linkDashboard = document.getElementById('link-dashboard');
+
+    // Load saved server URL
+    chrome.storage.local.get(['backendUrl'], (res) => {
+        const currentUrl = res.backendUrl || "http://localhost:8000";
+        serverUrlInput.value = currentUrl;
+        linkDashboard.href = currentUrl.endsWith('/') ? currentUrl : currentUrl + '/';
+        linkDashboard.textContent = `📊 Open Dashboard (${currentUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}) ↗`;
+    });
+
+    // Save server URL on button click
+    btnSaveUrl.addEventListener('click', () => {
+        let url = serverUrlInput.value.trim();
+        if (!url) url = "http://localhost:8000";
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            url = "https://" + url;
+        }
+        url = url.replace(/\/$/, '');
+        serverUrlInput.value = url;
+
+        chrome.storage.local.set({ backendUrl: url }, () => {
+            linkDashboard.href = url + '/';
+            linkDashboard.textContent = `📊 Open Dashboard (${url.replace(/^https?:\/\//, '').replace(/\/$/, '')}) ↗`;
+            saveStatus.style.display = 'inline';
+            setTimeout(() => {
+                saveStatus.style.display = 'none';
+            }, 2000);
+        });
+    });
 
     // Helper to send message to active tab
     function sendToActiveTab(message, callback) {

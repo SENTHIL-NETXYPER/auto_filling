@@ -290,7 +290,7 @@
             </div>
             <div id="tab-logs" class="tab-content">
                 <div class="log-entry">[*] JobPilot Extension Injected on this tab.</div>
-                <div class="log-entry">[*] Connected to Local Backend: http://localhost:8000</div>
+                <div class="log-entry" id="log-server-conn">[*] Connecting to AI Backend Server...</div>
                 <div class="log-entry">[*] Ready to scan and fill career portal forms!</div>
             </div>
             <div id="tab-fields" class="tab-content" style="display: none;">
@@ -855,6 +855,14 @@
 
         // Fetch persistent memory from Backend (if online)
         try {
+            if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+                chrome.runtime.sendMessage({ type: "GET_BACKEND_URL" }, (res) => {
+                    const connEl = shadow.getElementById("log-server-conn");
+                    if (connEl && res && res.url) {
+                        connEl.textContent = `[*] Connected to AI Backend: ${res.url}`;
+                    }
+                });
+            }
             const [profRes, ansRes] = await Promise.all([
                 apiFetch("/api/v1/memory/profile").catch(() => null),
                 apiFetch("/api/v1/memory/all_answers").catch(() => null)
