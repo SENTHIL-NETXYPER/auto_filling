@@ -213,7 +213,8 @@
     // Inject HTML Structure
     const container = document.createElement('div');
     container.innerHTML = `
-        <button id="launcher" class="launcher-btn">
+        <button id="launcher" class="launcher-btn" title="Drag to move anywhere, click to launch">
+            <span style="opacity: 0.6; cursor: move; font-size: 14px; margin-right: -2px;">⋮⋮</span>
             <span style="font-size: 18px;">🤖</span>
             <span>⚡ ONE-CLICK: Launch & Auto-Fill</span>
         </button>
@@ -419,6 +420,9 @@
     const header = shadow.getElementById('header');
     let isDraggingWin = false, winStartX, winStartY, winInitialRight, winInitialBottom;
     let isDraggingLauncher = false, lStartX, lStartY, lInitialRight, lInitialBottom, lHasMoved = false;
+
+    header.addEventListener('dragstart', (e) => e.preventDefault());
+    launcher.addEventListener('dragstart', (e) => e.preventDefault());
 
     header.addEventListener('mousedown', (e) => {
         if (e.target.tagName === 'BUTTON' || e.target.closest('button') || e.target.tagName === 'INPUT') return;

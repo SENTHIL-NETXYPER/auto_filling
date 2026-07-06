@@ -488,7 +488,8 @@
     </div>
 
     <!-- Floating Launcher Button (Visible when window is hidden) -->
-    <button id="copilot-launcher-btn" onclick="toggleCopilot(true)" class="launcher-btn" style="animation: pulse 2s infinite;">
+    <button id="copilot-launcher-btn" onclick="toggleCopilot(true)" class="launcher-btn" style="animation: pulse 2s infinite;" title="Drag to move anywhere, click to launch">
+        <span style="opacity: 0.6; cursor: move; font-size: 14px; margin-right: -2px;">⋮⋮</span>
         <span style="font-size: 18px;">🤖</span>
         <span>⚡ ONE-CLICK: Launch & Auto-Fill</span>
     </button>
@@ -718,6 +719,9 @@
         const launcherBtn = document.getElementById('copilot-launcher-btn');
         let isDraggingWin = false, winStartX, winStartY, winInitialRight, winInitialBottom;
         let isDraggingLauncher = false, lStartX, lStartY, lInitialRight, lInitialBottom, lHasMoved = false;
+
+        handle.addEventListener('dragstart', (e) => e.preventDefault());
+        launcherBtn.addEventListener('dragstart', (e) => e.preventDefault());
 
         handle.addEventListener('mousedown', (e) => {
             if (e.target.tagName === 'BUTTON' || e.target.closest('button') || e.target.tagName === 'INPUT') return;
