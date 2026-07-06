@@ -1,0 +1,34 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & Secrets
+.env
+.env.*
+*.secret
+
+# Databases & logs
+*.db
+*.sqlite
+*.sqlite3
+data/jobpilot.db
+logs/*.log
+
+# Node & Frontend
+node_modules/
+dist/
+.npm
+.eslintcache
+
+# OS generated files
+.DS_Store
+Thumbs.db

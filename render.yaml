@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: jobpilot-ai-backend
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -c "from backend.database.sqlite import init_db; init_db()"
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.8
+      - key: DATABASE_DIR
+        value: /opt/render/project/src/data
+      - key: GROQ_API_KEY
+        sync: false

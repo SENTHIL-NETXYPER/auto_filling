@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mock Job Application - Senior AI Engineer</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f4f4f9; }
+        .form-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #333; margin-top: 0; }
+        .field-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; color: #555; }
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        button { background: #0066cc; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #0052a3; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Apply for Senior AI Engineer</h2>
+    <form id="job-application-form">
+        <div class="field-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first_name" placeholder="Enter first name">
+        </div>
+        <div class="field-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last_name" placeholder="Enter last name">
+        </div>
+        <div class="field-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+        <div class="field-group">
+            <label for="salary">Expected Salary ($/yr)</label>
+            <input type="text" id="salary" name="expected_salary" placeholder="$160,000">
+        </div>
+        <div class="field-group">
+            <label for="why-us">Why do you want to join our team?</label>
+            <textarea id="why-us" name="why_us" rows="4" placeholder="Explain your motivation..."></textarea>
+        </div>
+        <div class="field-group">
+            <label for="resume">Upload Resume</label>
+            <input type="file" id="resume" name="resume">
+        </div>
+        <button type="submit" id="submit-btn">Submit Application</button>
+    </form>
+</div>
+</body>
+</html>
